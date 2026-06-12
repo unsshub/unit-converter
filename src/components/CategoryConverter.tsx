@@ -7,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ArrowLeftRight } from 'lucide-react'
 import {
@@ -81,14 +80,14 @@ export default function CategoryConverter({
   const result = convert(value, from, to, category)
 
   return (
-    <Card className="p-5">
-      <div className="space-y-4">
+    <div className="glass-card rounded-xl p-6">
+      <div className="space-y-5">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-medium text-muted-foreground min-w-10">
+          <span className="text-sm font-semibold text-[#94A3B8] min-w-12 tracking-wide uppercase">
             From
           </span>
           <Select value={from} onValueChange={onFromChange}>
-            <SelectTrigger disabled={isCurrency && loading} className="flex-1">
+            <SelectTrigger disabled={isCurrency && loading} className="flex-1 bg-[#0B1220]/60 border-[#2A3445]/50">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -102,11 +101,11 @@ export default function CategoryConverter({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-sm font-medium text-muted-foreground min-w-10">
+          <span className="text-sm font-semibold text-[#94A3B8] min-w-12 tracking-wide uppercase">
             To
           </span>
           <Select value={to} onValueChange={onToChange}>
-            <SelectTrigger disabled={isCurrency && loading} className="flex-1">
+            <SelectTrigger disabled={isCurrency && loading} className="flex-1 bg-[#0B1220]/60 border-[#2A3445]/50">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -125,31 +124,32 @@ export default function CategoryConverter({
               onToChange(from)
             }}
             aria-label="Swap units"
+            className="shrink-0 border-[#2A3445]/50 bg-[#0B1220]/40 hover:bg-[#1F2937] hover:text-foreground"
           >
             <ArrowLeftRight className="h-4 w-4" />
           </Button>
         </div>
 
-        <div>
+        <div className="space-y-3">
           <Input
             type="text"
             inputMode="decimal"
             value={value}
             onChange={(e) => onValueChange(e.target.value)}
             placeholder="Enter value"
-            className="h-11 text-base font-medium"
+            className="h-12 text-base font-medium bg-[#0B1220]/60 border-[#2A3445]/50 focus:bg-[#0B1220]/80"
           />
-          <div className="mt-3 py-3 text-center text-2xl font-bold text-primary bg-muted/50 rounded-lg min-h-[48px] flex items-center justify-center tabular-nums">
+          <div className="py-4 px-4 text-center text-2xl font-semibold text-primary bg-primary/5 border border-primary/10 rounded-lg min-h-[56px] flex items-center justify-center tabular-nums tracking-tight">
             {formatResult(result)}
           </div>
         </div>
 
         {isCurrency && currencyMsg && (
-          <p className="text-xs text-muted-foreground text-center">
+          <p className="text-xs text-[#94A3B8] text-center leading-relaxed">
             {currencyMsg}
           </p>
         )}
       </div>
-    </Card>
+    </div>
   )
 }

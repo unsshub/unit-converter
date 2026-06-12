@@ -62,25 +62,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="text-center py-4 px-4">
-        <h1 className="text-xl font-bold tracking-tight">Unit Converter</h1>
-        <p className="text-sm text-muted-foreground">Instant, offline-ready</p>
+      <header className="hero-gradient text-center pt-10 pb-8 px-4 relative">
+        <div className="absolute inset-0 bg-[#0B1220]/20 pointer-events-none" />
+        <div className="relative">
+          <h1 className="text-3xl font-semibold tracking-tight text-white">
+            Unit Converter
+          </h1>
+          <p className="text-sm text-white/70 mt-2 font-medium">
+            Instant, offline-ready conversions
+          </p>
+        </div>
       </header>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
-        <TabsList className="flex overflow-x-auto gap-1 px-3 py-2 bg-background border-b sticky top-0 z-10 h-auto rounded-none justify-start">
+        <TabsList className="flex overflow-x-auto gap-1 px-4 py-3 bg-background/90 backdrop-blur-xl sticky top-0 z-10 h-auto rounded-none justify-start border-b border-border">
           {categories.map((id) => (
             <TabsTrigger
               key={id}
               value={id}
-              className="shrink-0 rounded-full px-3.5 py-1.5 text-sm"
+              className="shrink-0 rounded-lg px-4 py-1.5 text-sm font-medium data-[state=active]:bg-[#1F2937] data-[state=active]:text-foreground text-muted-foreground"
             >
               {tabLabel(id)}
             </TabsTrigger>
           ))}
         </TabsList>
 
-        <div className="flex-1 max-w-xl w-full mx-auto p-4">
+        <div className="flex-1 max-w-xl w-full mx-auto p-4 pt-6">
           <TabsContent value="quick" className="mt-0">
             <QuickConvert
               values={quickValues}
@@ -106,13 +113,13 @@ export default function App() {
         </div>
       </Tabs>
 
-      <footer className="text-center py-4 px-4 text-xs text-muted-foreground border-t mt-auto">
-        Conversion rates from{' '}
+      <footer className="text-center py-5 px-4 text-xs text-muted-foreground border-t border-border bg-background">
+        Rates from{' '}
         <a
           href="https://open.er-api.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary hover:underline"
+          className="text-primary hover:text-primary/80 transition-colors"
         >
           open.er-api.com
         </a>

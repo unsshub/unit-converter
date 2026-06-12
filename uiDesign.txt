@@ -1,0 +1,31 @@
+--primary: #4F7CFF;
+--primary-hover: #3E6BEE;
+
+--accent: #00C2FF;
+
+--background: #0B1220;
+--surface: #111827;
+--surface-elevated: #1F2937;
+
+--border: #2A3445;
+
+--text-primary: #F8FAFC;
+--text-secondary: #94A3B8;
+
+--success: #10B981;
+--warning: #F59E0B;
+--error: #EF4444;
+
+
+Hero Gradient
+background: linear-gradient(
+135deg,
+#4F7CFF 0%,
+#00C2FF 50%,
+#38BDF8 100%
+);
+
+Glassmorphism Card
+background: rgba(17, 24, 39, 0.65);
+backdrop-filter: blur(20px);
+border: 1px solid rgba(255,255,255,0.08);
